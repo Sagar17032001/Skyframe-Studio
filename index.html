@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Skyframe Studio Gurgaon — Cinematic Aerial Filmmaking</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js">
+// THEME TOGGLE
+function toggleTheme(){
+const html=document.documentElement;
+const btn=document.getElementById('themeBtn');
+if(html.getAttribute('data-theme')==='light'){
+html.removeAttribute('data-theme');
+btn.textContent='🌙';
+localStorage.setItem('skyframe-theme','dark');
+}else{
+html.setAttribute('data-theme','light');
+btn.textContent='☀️';
+localStorage.setItem('skyframe-theme','light');
+}
+}
+// Load saved theme
+(function(){
+const saved=localStorage.getItem('skyframe-theme');
+if(saved==='light'){
+document.documentElement.setAttribute('data-theme','light');
+const btn=document.getElementById('themeBtn');
+if(btn)btn.textContent='☀️';
+}
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js">
+// THEME TOGGLE
+function toggleTheme(){
+const html=document.documentElement;
+const btn=document.getElementById('themeBtn');
+if(html.getAttribute('data-theme')==='light'){
+html.removeAttribute('data-theme');
+btn.textContent='🌙';
+localStorage.setItem('skyframe-theme','dark');
+}else{
+html.setAttribute('data-theme','light');
+btn.textContent='☀️';
+localStorage.setItem('skyframe-theme','light');
+}
+}
+// Load saved theme
+(function(){
+const saved=localStorage.getItem('skyframe-theme');
+if(saved==='light'){
+document.documentElement.setAttribute('data-theme','light');
+const btn=document.getElementById('themeBtn');
+if(btn)btn.textContent='☀️';
+}
+})();
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#c9a84c;--dark:#0a0a0a;--darker:#050505;--white:#f5f5f7;--gray:#86868b;--card:#111;--glass:rgba(255,255,255,.04)}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--dark);color:var(--white);font-family:'Inter',system-ui,sans-serif;overflow-x:hidden}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--darker)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+
+/* DRONE SVG CURSOR FOLLOWER */
+#droneFollower{position:fixed;top:0;left:0;width:60px;height:60px;pointer-events:none;z-index:10000;filter:drop-shadow(0 0 20px rgba(201,168,76,.5));transition:transform .1s ease-out;opacity:.8}
+#droneFollower svg{width:100%;height:100%}
+
+/* PRELOADER */
+#preloader{position:fixed;top:0;left:0;width:100%;height:100%;background:var(--darker);z-index:99999;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:opacity .8s ease}
+#preloader.hide{opacity:0;pointer-events:none}
+#preloader h2{font-family:'Playfair Display',serif;font-size:28px;color:var(--gold);letter-spacing:8px;text-transform:uppercase;margin-bottom:20px}
+.loader-bar{width:200px;height:2px;background:#222;border-radius:2px;overflow:hidden}
+.loader-fill{width:0;height:100%;background:var(--gold);border-radius:2px;animation:loadFill 2s ease forwards}
+@keyframes loadFill{to{width:100%}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;width:100%;padding:20px 40px;display:flex;justify-content:space-between;align-items:center;z-index:9999;background:transparent;transition:background .4s ease}
+nav.scrolled{background:rgba(5,5,5,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,168,76,.1)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--white);letter-spacing:2px}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{color:var(--gray);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:1px;text-transform:uppercase;transition:color .3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:var(--gold);color:var(--dark);padding:10px 24px;border-radius:50px;font-size:12px;font-weight:700;text-decoration:none;letter-spacing:1px;text-transform:uppercase;transition:all .3s}
+.nav-cta:hover{transform:scale(1.05);box-shadow:0 0 30px rgba(201,168,76,.3)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:10001}
+.hamburger span{width:25px;height:2px;background:var(--white);transition:all .3s}
+
+/* HERO */
+.hero{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden}
+.hero-bg{position:absolute;top:0;left:0;width:100%;height:100%;background:url('https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=1920&q=80') center/cover no-repeat;transform:scale(1.1)}
+.hero-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.4) 50%,rgba(10,10,10,1) 100%)}
+.hero-content{position:relative;z-index:2;max-width:900px;padding:0 20px}
+.hero-tag{font-size:13px;letter-spacing:6px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:24px;opacity:0}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(42px,7vw,90px);font-weight:700;line-height:1.05;margin-bottom:24px;opacity:0}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:clamp(15px,1.8vw,19px);color:var(--gray);font-weight:300;line-height:1.7;max-width:600px;margin:0 auto 40px;opacity:0}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;opacity:0}
+.btn-primary{background:var(--gold);color:var(--dark);padding:16px 40px;border-radius:50px;font-size:13px;font-weight:700;text-decoration:none;letter-spacing:2px;text-transform:uppercase;transition:all .3s;border:none;cursor:pointer}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 40px rgba(201,168,76,.3)}
+.btn-outline{border:1px solid rgba(255,255,255,.2);color:var(--white);padding:16px 40px;border-radius:50px;font-size:13px;font-weight:500;text-decoration:none;letter-spacing:2px;text-transform:uppercase;transition:all .3s;background:transparent}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.scroll-indicator{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-indicator span{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gray)}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollPulse 2s ease infinite}
+@keyframes scrollPulse{0%,100%{opacity:.3;transform:scaleY(.5)}50%{opacity:1;transform:scaleY(1)}}
+
+/* DRONE SCROLL ANIMATION */
+#scrollDrone{position:fixed;z-index:9998;pointer-events:none;opacity:0;transition:opacity .5s}
+#scrollDrone svg{width:120px;height:120px;filter:drop-shadow(0 0 30px rgba(201,168,76,.4))}
+
+/* STATS BAR */
+.stats{padding:60px 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05)}
+.stat-item{text-align:center}
+.stat-num{font-family:'Playfair Display',serif;font-size:clamp(36px,4vw,56px);font-weight:700;color:var(--gold);line-height:1}
+.stat-label{font-size:12px;color:var(--gray);letter-spacing:2px;text-transform:uppercase;margin-top:8px}
+
+/* SECTION COMMON */
+section{padding:120px 40px}
+.section-tag{font-size:12px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:16px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(32px,4.5vw,60px);font-weight:700;line-height:1.15;margin-bottom:20px}
+.section-desc{font-size:16px;color:var(--gray);line-height:1.8;max-width:600px}
+.section-header{text-align:center;max-width:700px;margin:0 auto 80px}
+.section-header .section-desc{margin:0 auto}
+
+/* SERVICES */
+.services{background:var(--darker)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;max-width:1200px;margin:0 auto}
+.service-card{background:var(--glass);border:1px solid rgba(255,255,255,.06);border-radius:20px;padding:40px;transition:all .4s ease;position:relative;overflow:hidden}
+.service-card:hover{border-color:rgba(201,168,76,.3);transform:translateY(-8px);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.service-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity .4s}
+.service-card:hover::before{opacity:1}
+.service-icon{font-size:36px;margin-bottom:20px;display:block}
+.service-card h3{font-size:20px;font-weight:700;margin-bottom:12px;letter-spacing:.5px}
+.service-card p{color:var(--gray);font-size:14px;line-height:1.7}
+.service-price{margin-top:16px;font-size:13px;color:var(--gold);font-weight:600;letter-spacing:1px}
+
+/* FLEET */
+.fleet{background:var(--dark)}
+.fleet-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:30px;max-width:1200px;margin:0 auto}
+.fleet-card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:24px;overflow:hidden;transition:all .5s ease}
+.fleet-card:hover{transform:translateY(-10px);border-color:rgba(201,168,76,.2);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.fleet-img{width:100%;height:280px;object-fit:cover;background:#1a1a1a;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.fleet-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.fleet-card:hover .fleet-img img{transform:scale(1.08)}
+.fleet-info{padding:32px}
+.fleet-badge{display:inline-block;background:rgba(201,168,76,.15);color:var(--gold);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:5px 12px;border-radius:20px;margin-bottom:16px}
+.fleet-info h3{font-size:22px;font-weight:800;margin-bottom:8px}
+.fleet-info p{color:var(--gray);font-size:13px;line-height:1.6;margin-bottom:20px}
+.fleet-specs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.spec{background:rgba(255,255,255,.03);border-radius:10px;padding:12px}
+.spec-label{font-size:9px;color:var(--gray);letter-spacing:1.5px;text-transform:uppercase}
+.spec-val{font-size:15px;font-weight:700;color:var(--white);margin-top:2px}
+
+/* WORK / PORTFOLIO */
+.work{background:var(--darker)}
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1200px;margin:0 auto}
+.work-item{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;cursor:pointer}
+.work-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.work-item:hover img{transform:scale(1.1)}
+.work-item::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:50%;background:linear-gradient(to top,rgba(0,0,0,.7),transparent);opacity:0;transition:opacity .4s}
+.work-item:hover::after{opacity:1}
+.work-label{position:absolute;bottom:20px;left:20px;z-index:2;opacity:0;transform:translateY(10px);transition:all .4s}
+.work-item:hover .work-label{opacity:1;transform:translateY(0)}
+.work-label h4{font-size:16px;font-weight:700}
+.work-label span{font-size:11px;color:var(--gold);letter-spacing:1px;text-transform:uppercase}
+.work-item:nth-child(1){grid-column:span 2;aspect-ratio:auto;min-height:350px}
+.work-item:nth-child(4){grid-column:span 2;aspect-ratio:auto;min-height:350px}
+
+/* PROCESS */
+.process{background:var(--dark)}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;max-width:1100px;margin:0 auto}
+.step{text-align:center;position:relative}
+.step-num{font-family:'Playfair Display',serif;font-size:60px;font-weight:700;color:rgba(201,168,76,.15);line-height:1;margin-bottom:16px}
+.step h4{font-size:16px;font-weight:700;margin-bottom:8px}
+.step p{font-size:13px;color:var(--gray);line-height:1.6}
+
+/* TESTIMONIALS */
+.testimonials{background:var(--darker);text-align:center}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;max-width:1000px;margin:0 auto}
+.testi-card{background:var(--glass);border:1px solid rgba(255,255,255,.06);border-radius:20px;padding:36px;text-align:left}
+.testi-stars{color:var(--gold);font-size:14px;letter-spacing:2px;margin-bottom:16px}
+.testi-card blockquote{font-size:14px;color:var(--gray);line-height:1.7;font-style:italic;margin-bottom:20px}
+.testi-author{font-size:13px;font-weight:700;color:var(--white)}
+.testi-role{font-size:11px;color:var(--gray);margin-top:2px}
+
+/* BOOKING */
+.booking{background:var(--dark);position:relative}
+.booking-wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;max-width:1100px;margin:0 auto;align-items:center}
+.booking-left .section-tag,.booking-left .section-title,.booking-left .section-desc{text-align:left}
+.booking-form{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:24px;padding:40px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group.full{grid-column:span 2}
+.form-group label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray);font-weight:600}
+.form-group input,.form-group select,.form-group textarea{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:14px 16px;color:var(--white);font-family:'Inter',sans-serif;font-size:14px;outline:none;transition:border .3s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold)}
+.form-group textarea{resize:none;height:100px}
+.form-group select{cursor:pointer;appearance:none;-webkit-appearance:none}
+.form-group select option{background:var(--dark);color:var(--white)}
+.form-submit{width:100%;margin-top:16px}
+
+/* INSTAGRAM CTA */
+.insta-cta{background:linear-gradient(135deg,#1a1a2e,#16213e);padding:80px 40px;text-align:center}
+.insta-cta h3{font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,44px);margin-bottom:12px}
+.insta-cta p{color:var(--gray);font-size:15px;margin-bottom:28px}
+.insta-btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:white;padding:16px 36px;border-radius:50px;font-size:13px;font-weight:700;text-decoration:none;letter-spacing:1px;text-transform:uppercase;transition:all .3s}
+.insta-btn:hover{transform:scale(1.05);box-shadow:0 10px 40px rgba(220,39,67,.3)}
+
+/* FOOTER */
+footer{background:var(--darker);padding:60px 40px 30px;border-top:1px solid rgba(255,255,255,.05)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;max-width:1200px;margin:0 auto 40px}
+.footer-brand h3{font-family:'Playfair Display',serif;font-size:24px;margin-bottom:12px}
+.footer-brand h3 span{color:var(--gold)}
+.footer-brand p{color:var(--gray);font-size:13px;line-height:1.7;max-width:300px}
+.footer-col h4{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;font-weight:700}
+.footer-col a{display:block;color:var(--gray);font-size:13px;text-decoration:none;margin-bottom:10px;transition:color .3s}
+.footer-col a:hover{color:var(--white)}
+.footer-bottom{text-align:center;padding-top:30px;border-top:1px solid rgba(255,255,255,.05);font-size:12px;color:var(--gray)}
+
+/* ANIMATIONS */
+.reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.16,1,.3,1)}
+.reveal.active{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:all .8s cubic-bezier(.16,1,.3,1)}
+.reveal-left.active{opacity:1;transform:translateX(0)}
+.reveal-scale{opacity:0;transform:scale(.9);transition:all .8s cubic-bezier(.16,1,.3,1)}
+.reveal-scale.active{opacity:1;transform:scale(1)}
+
+/* PARALLAX GRAIN */
+.grain{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9997;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")}
+
+/* MOBILE */
+@media(max-width:768px){
+nav{padding:16px 20px}
+.nav-links{display:none}
+.hamburger{display:flex}
+section{padding:80px 20px}
+.stats{grid-template-columns:repeat(2,1fr);padding:40px 20px}
+.services-grid,.fleet-grid,.work-grid{grid-template-columns:1fr}
+.work-item:nth-child(1),.work-item:nth-child(4){grid-column:span 1}
+.process-steps{grid-template-columns:1fr 1fr;gap:24px}
+.booking-wrap{grid-template-columns:1fr}
+.form-row{grid-template-columns:1fr}
+.form-group.full{grid-column:span 1}
+.footer-grid{grid-template-columns:1fr 1fr}
+.testi-grid{grid-template-columns:1fr}
+#scrollDrone svg{width:60px;height:60px}
+}
+
+/* VIDEO HERO */
+.hero-video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:0}
+
+/* WHATSAPP FLOAT */
+.wa-float{position:fixed;bottom:30px;right:30px;z-index:9999;display:flex;align-items:center;gap:12px;flex-direction:row-reverse}
+.wa-btn{width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.4);cursor:pointer;transition:all .3s;text-decoration:none;animation:waPulse 2s infinite}
+.wa-btn:hover{transform:scale(1.1);box-shadow:0 6px 30px rgba(37,211,102,.6)}
+.wa-btn svg{width:32px;height:32px;fill:white}
+.wa-tooltip{background:#1e293b;color:#fff;padding:10px 16px;border-radius:10px;font-size:12px;font-weight:600;white-space:nowrap;opacity:0;transform:translateX(10px);transition:all .3s;pointer-events:none;font-family:'Inter',sans-serif}
+.wa-float:hover .wa-tooltip{opacity:1;transform:translateX(0)}
+@keyframes waPulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.4)}50%{box-shadow:0 4px 30px rgba(37,211,102,.7),0 0 0 12px rgba(37,211,102,.1)}}
+
+/* THEME TOGGLE */
+.theme-toggle{background:none;border:1px solid rgba(255,255,255,.15);width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;transition:all .3s;margin-right:8px}
+.theme-toggle:hover{border-color:var(--gold);transform:scale(1.1)}
+/* LIGHT THEME */
+[data-theme="light"]{--dark:#f5f5f7;--darker:#e8e8ed;--white:#1d1d1f;--gray:#6e6e73;--card:#ffffff;--glass:rgba(0,0,0,.03)}
+[data-theme="light"] body{background:var(--dark);color:var(--white)}
+[data-theme="light"] nav.scrolled{background:rgba(245,245,247,.9);border-bottom-color:rgba(0,0,0,.08)}
+[data-theme="light"] .nav-logo{color:var(--white)}
+[data-theme="light"] .theme-toggle{border-color:rgba(0,0,0,.15);color:var(--white)}
+[data-theme="light"] .hero-overlay{background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,.2) 50%,rgba(245,245,247,1) 100%)}
+[data-theme="light"] .issue-card,[data-theme="light"] .service-card,[data-theme="light"] .fleet-card,[data-theme="light"] .testi-card{background:var(--card);border-color:rgba(0,0,0,.08);box-shadow:0 2px 12px rgba(0,0,0,.06)}
+[data-theme="light"] .booking-form{background:var(--card);border-color:rgba(0,0,0,.08)}
+[data-theme="light"] .form-group input,[data-theme="light"] .form-group select,[data-theme="light"] .form-group textarea{background:rgba(0,0,0,.03);border-color:rgba(0,0,0,.1);color:var(--white)}
+[data-theme="light"] .dropzone,[data-theme="light"] .net-toggles{background:var(--card);border-color:rgba(0,0,0,.08)}
+[data-theme="light"] .stat-item,[data-theme="light"] .stats{border-color:rgba(0,0,0,.06)}
+[data-theme="light"] .fleet-info{background:var(--card)}
+[data-theme="light"] .spec{background:rgba(0,0,0,.03)}
+[data-theme="light"] .spec-val{color:var(--white)}
+[data-theme="light"] .footer-bottom{border-top-color:rgba(0,0,0,.06)}
+[data-theme="light"] footer{background:var(--darker);border-top-color:rgba(0,0,0,.06)}
+[data-theme="light"] .scroll-indicator span{color:var(--gray)}
+[data-theme="light"] .connector{background:rgba(0,0,0,.1)}
+[data-theme="light"] .grain{opacity:.01}
+[data-theme="light"] .insta-cta{background:linear-gradient(135deg,#eef2ff,#e0e7ff)}
+[data-theme="light"] .fleet-img{background:#f0f0f0}
+[data-theme="light"] .wa-tooltip{background:#fff;color:#1d1d1f;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+[data-theme="light"] ::-webkit-scrollbar-track{background:#e8e8ed}
+</style>
+</head>
+<body>
+
+<!-- GRAIN OVERLAY -->
+<div class="grain"></div>
+
+<!-- PRELOADER -->
+<div id="preloader">
+<h2>Skyframe</h2>
+<div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- SCROLL DRONE -->
+<div id="scrollDrone">
+<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g opacity="0.9">
+<!-- Drone body -->
+<ellipse cx="60" cy="60" rx="18" ry="10" fill="#c9a84c" opacity="0.9"/>
+<ellipse cx="60" cy="58" rx="12" ry="6" fill="#e8d48b" opacity="0.4"/>
+<!-- Camera -->
+<circle cx="60" cy="65" r="4" fill="#333" stroke="#c9a84c" stroke-width="1"/>
+<circle cx="60" cy="65" r="2" fill="#c9a84c" opacity="0.6"/>
+<!-- Arms -->
+<line x1="42" y1="55" x2="20" y2="40" stroke="#c9a84c" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="78" y1="55" x2="100" y2="40" stroke="#c9a84c" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="42" y1="62" x2="20" y2="77" stroke="#c9a84c" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="78" y1="62" x2="100" y2="77" stroke="#c9a84c" stroke-width="2.5" stroke-linecap="round"/>
+<!-- Propellers -->
+<ellipse cx="20" cy="40" rx="16" ry="4" fill="#c9a84c" opacity="0.3">
+<animateTransform attributeName="transform" type="rotate" values="0 20 40;360 20 40" dur="0.15s" repeatCount="indefinite"/>
+</ellipse>
+<ellipse cx="100" cy="40" rx="16" ry="4" fill="#c9a84c" opacity="0.3">
+<animateTransform attributeName="transform" type="rotate" values="0 100 40;-360 100 40" dur="0.12s" repeatCount="indefinite"/>
+</ellipse>
+<ellipse cx="20" cy="77" rx="16" ry="4" fill="#c9a84c" opacity="0.3">
+<animateTransform attributeName="transform" type="rotate" values="0 20 77;-360 20 77" dur="0.13s" repeatCount="indefinite"/>
+</ellipse>
+<ellipse cx="100" cy="77" rx="16" ry="4" fill="#c9a84c" opacity="0.3">
+<animateTransform attributeName="transform" type="rotate" values="0 100 77;360 100 77" dur="0.14s" repeatCount="indefinite"/>
+</ellipse>
+<!-- Propeller hubs -->
+<circle cx="20" cy="40" r="3" fill="#c9a84c"/><circle cx="100" cy="40" r="3" fill="#c9a84c"/>
+<circle cx="20" cy="77" r="3" fill="#c9a84c"/><circle cx="100" cy="77" r="3" fill="#c9a84c"/>
+<!-- LED lights -->
+<circle cx="42" cy="55" r="1.5" fill="#4ade80" opacity="0.8">
+<animate attributeName="opacity" values="0.8;0.2;0.8" dur="1s" repeatCount="indefinite"/>
+</circle>
+<circle cx="78" cy="55" r="1.5" fill="#ef4444" opacity="0.8">
+<animate attributeName="opacity" values="0.8;0.2;0.8" dur="1s" repeatCount="indefinite"/>
+</circle>
+</g>
+</svg>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+<div class="nav-logo">SKYFRAME <span>STUDIO</span></div>
+<ul class="nav-links">
+<li><a href="#services">Services</a></li>
+<li><a href="#fleet">Fleet</a></li>
+<li><a href="#work">Work</a></li>
+<li><a href="#process">Process</a></li>
+<li><a href="#booking">Booking</a></li>
+</ul>
+<button class="theme-toggle" onclick="toggleTheme()" id="themeBtn" title="Toggle Light/Dark Mode">🌙</button>
+<a href="#booking" class="nav-cta">Book Now</a>
+<div class="hamburger" onclick="this.classList.toggle('active')">
+<span></span><span></span><span></span>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+<video class="hero-video" autoplay muted loop playsinline poster="https://www-cdn.djiits.com/dps/80d4349a909e93993916eb02371d408e.jpg"><source src="https://videos.pexels.com/video-files/2880576/2880576-uhd_2560_1440_30fps.mp4" type="video/mp4"></video>
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<div class="hero-tag">Cinematic Aerial Filmmaking — Gurgaon</div>
+<h1 class="hero-title">We Capture<br>The <em>Unseen</em></h1>
+<p class="hero-sub">Elevating stories from above with cinematic precision. Wedding films, real estate aerials, commercial projects — all captured with DJI's finest.</p>
+<div class="hero-btns">
+<a href="#booking" class="btn-primary">Book a Flight</a>
+<a href="#work" class="btn-outline">View Our Work</a>
+</div>
+</div>
+<div class="scroll-indicator">
+<span>Scroll</span>
+<div class="scroll-line"></div>
+</div>
+</section>
+
+<!-- STATS -->
+<div class="stats" id="stats">
+<div class="stat-item reveal"><div class="stat-num" data-count="500">0</div><div class="stat-label">Projects Delivered</div></div>
+<div class="stat-item reveal"><div class="stat-num" data-count="3">0</div><div class="stat-label">Professional Drones</div></div>
+<div class="stat-item reveal"><div class="stat-num" data-count="150">0</div><div class="stat-label">Happy Clients</div></div>
+<div class="stat-item reveal"><div class="stat-num" data-count="4">0</div><div class="stat-label">Years Experience</div></div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+<div class="section-header">
+<div class="section-tag reveal">What We Do</div>
+<h2 class="section-title reveal">Aerial Cinematography<br>For Every Vision</h2>
+<p class="section-desc reveal">From intimate weddings to sprawling real estate projects, we bring a cinematic perspective that transforms ordinary into extraordinary.</p>
+</div>
+<div class="services-grid">
+<div class="service-card reveal">
+<span class="service-icon">💒</span>
+<h3>Wedding Films</h3>
+<p>Breathtaking aerial shots of your special day. Cinematic flyovers of the venue, ceremony captures from above, and dramatic couple portraits from the sky.</p>
+<div class="service-price">Starting ₹15,000</div>
+</div>
+<div class="service-card reveal">
+<span class="service-icon">🏗️</span>
+<h3>Real Estate Aerials</h3>
+<p>Showcase properties with stunning aerial perspectives. Perfect for builders, architects, and real estate agents looking for that competitive edge.</p>
+<div class="service-price">Starting ₹8,000</div>
+</div>
+<div class="service-card reveal">
+<span class="service-icon">🎪</span>
+<h3>Event Coverage</h3>
+<p>Corporate events, festivals, sports meets, and cultural gatherings captured with dynamic aerial footage that wows audiences.</p>
+<div class="service-price">Starting ₹12,000</div>
+</div>
+<div class="service-card reveal">
+<span class="service-icon">🎬</span>
+<h3>Commercial & Ads</h3>
+<p>Cinematic aerial sequences for brand films, promotional content, music videos, and advertising campaigns with production-grade quality.</p>
+<div class="service-price">Starting ₹25,000</div>
+</div>
+<div class="service-card reveal">
+<span class="service-icon">🗺️</span>
+<h3>Mapping & Survey</h3>
+<p>Precision aerial mapping, topographic surveys, and orthomosaic imaging for construction, land surveying, and agricultural monitoring.</p>
+<div class="service-price">Starting ₹20,000</div>
+</div>
+<div class="service-card reveal">
+<span class="service-icon">🤿</span>
+<h3>FPV Immersive</h3>
+<p>Heart-pounding first-person-view flights with DJI Avata 2. Perfect for extreme sports, venue tours, and cinematic chase sequences.</p>
+<div class="service-price">Starting ₹18,000</div>
+</div>
+</div>
+</section>
+
+<!-- FLEET -->
+<section class="fleet" id="fleet">
+<div class="section-header">
+<div class="section-tag reveal">Our Fleet</div>
+<h2 class="section-title reveal">Three Drones.<br>Infinite Possibilities.</h2>
+<p class="section-desc reveal">Each drone in our fleet is selected for a specific purpose — from compact portability to immersive FPV cinematography.</p>
+</div>
+<div class="fleet-grid">
+
+<div class="fleet-card reveal">
+<div class="fleet-img">
+<img src="https://images.unsplash.com/photo-1579829366248-204fe8413f31?w=600&q=80" alt="DJI Mavic Mini" loading="lazy">
+</div>
+<div class="fleet-info">
+<span class="fleet-badge">Compact</span>
+<h3>DJI Mavic Mini</h3>
+<p>Ultra-light and portable. Perfect for quick shoots, social media content, and locations with tight regulations.</p>
+<div class="fleet-specs">
+<div class="spec"><div class="spec-label">Weight</div><div class="spec-val">249g</div></div>
+<div class="spec"><div class="spec-label">Video</div><div class="spec-val">2.7K 30fps</div></div>
+<div class="spec"><div class="spec-label">Flight Time</div><div class="spec-val">30 min</div></div>
+<div class="spec"><div class="spec-label">Range</div><div class="spec-val">4 km</div></div>
+</div>
+</div>
+</div>
+
+<div class="fleet-card reveal">
+<div class="fleet-img">
+<img src="https://www.xboom.in/wp-content/uploads/2024/04/87f2acd9dde4a764206581971825726c@origin.jpg" alt="DJI Avata 2" loading="lazy">
+</div>
+<div class="fleet-info">
+<span class="fleet-badge">FPV Immersive</span>
+<h3>DJI Avata 2</h3>
+<p>First-person-view flying for cinematic chase shots, immersive venue tours, and adrenaline-filled content.</p>
+<div class="fleet-specs">
+<div class="spec"><div class="spec-label">Sensor</div><div class="spec-val">1/1.3" CMOS</div></div>
+<div class="spec"><div class="spec-label">Video</div><div class="spec-val">4K 100fps</div></div>
+<div class="spec"><div class="spec-label">Flight Time</div><div class="spec-val">23 min</div></div>
+<div class="spec"><div class="spec-label">FOV</div><div class="spec-val">155° Ultra-wide</div></div>
+</div>
+</div>
+</div>
+
+<div class="fleet-card reveal">
+<div class="fleet-img">
+<img src="https://www.cined.com/content/uploads/2023/07/DJI-Air-3-new.jpg" alt="DJI Air 3" loading="lazy">
+</div>
+<div class="fleet-info">
+<span class="fleet-badge">Flagship</span>
+<h3>DJI Air 3</h3>
+<p>Our flagship drone. Dual-camera system with medium tele lens for cinematic storytelling from any angle.</p>
+<div class="fleet-specs">
+<div class="spec"><div class="spec-label">Sensors</div><div class="spec-val">Dual Camera</div></div>
+<div class="spec"><div class="spec-label">Video</div><div class="spec-val">4K 100fps HDR</div></div>
+<div class="spec"><div class="spec-label">Flight Time</div><div class="spec-val">46 min</div></div>
+<div class="spec"><div class="spec-label">Range</div><div class="spec-val">20 km</div></div>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- WORK -->
+<section class="work" id="work">
+<div class="section-header">
+<div class="section-tag reveal">Portfolio</div>
+<h2 class="section-title reveal">Stories From Above</h2>
+<p class="section-desc reveal">A glimpse into our recent aerial cinematography work across Gurgaon and NCR.</p>
+</div>
+<div class="work-grid">
+<div class="work-item reveal-scale"><img src="https://www.sloshout.com/blog/wp-content/uploads/Why-Wedding-Drone-Photography-is-Growing-in-India-1024x559-1.png" alt="Aerial Wedding" loading="lazy"><div class="work-label"><h4>Royal Wedding Film</h4><span>Wedding Aerial</span></div></div>
+<div class="work-item reveal-scale"><img src="https://www.vacation-key.com/photos/1/3/138687-1.jpg" alt="Real Estate" loading="lazy"><div class="work-label"><h4>Luxury Villa Showcase</h4><span>Real Estate</span></div></div>
+<div class="work-item reveal-scale"><img src="https://100acress-media-bucket.s3.ap-south-1.amazonaws.com/100acre/project/iaqk7bmfxdhutl87hf6b" alt="City Aerial" loading="lazy"><div class="work-label"><h4>Gurgaon Skyline</h4><span>City Cinematic</span></div></div>
+<div class="work-item reveal-scale"><img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/841004134.jpg?k=3f516df1f41131120e5837c21625bf11789117ec4d16db8e56ada59686d0d5c6&o=" alt="Nature" loading="lazy"><div class="work-label"><h4>Aravalli Sunrise</h4><span>Nature Film</span></div></div>
+<div class="work-item reveal-scale"><img src="https://brookfieldproperties-bp-corporate-prod.web.arc-cdn.net/resizer/v2/https%3A%2F%2Fcloudfront-us-east-1.images.arcpublishing.com%2Fbrookfieldproperties%2FMCSGJ56HI5D3PCUEVQGKKFMGQE.jpg?smart=true&auth=17a2cbfe0f1010b10a8dee8a56f66df99d7cd4ecc38653ca554305b8f1e8bd54" alt="Event" loading="lazy"><div class="work-label"><h4>Corporate Summit</h4><span>Event Coverage</span></div></div>
+</div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+<div class="section-header">
+<div class="section-tag reveal">How It Works</div>
+<h2 class="section-title reveal">From Booking<br>To Delivery</h2>
+</div>
+<div class="process-steps">
+<div class="step reveal">
+<div class="step-num">01</div>
+<h4>Enquiry & Brief</h4>
+<p>Tell us about your project, location, date, and creative vision through our booking form.</p>
+</div>
+<div class="step reveal">
+<div class="step-num">02</div>
+<h4>Pre-flight Planning</h4>
+<p>We scout the location (virtually or in-person), plan flight paths, and prepare shot lists.</p>
+</div>
+<div class="step reveal">
+<div class="step-num">03</div>
+<h4>Shoot Day</h4>
+<p>Our licensed pilot arrives with the right drone for your project. We fly, capture, and create magic.</p>
+</div>
+<div class="step reveal">
+<div class="step-num">04</div>
+<h4>Edit & Deliver</h4>
+<p>Professional color grading, editing, and delivery in your preferred format within 5-7 working days.</p>
+</div>
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+<div class="section-header">
+<div class="section-tag reveal">Client Voices</div>
+<h2 class="section-title reveal">Trusted By<br>Visionaries</h2>
+</div>
+<div class="testi-grid">
+<div class="testi-card reveal">
+<div class="testi-stars">★★★★★</div>
+<blockquote>"Skyframe captured our wedding like a Bollywood film. The aerial shots of our venue were absolutely breathtaking. Every guest asked about the drone footage!"</blockquote>
+<div class="testi-author">Priya & Arjun</div>
+<div class="testi-role">Wedding — Gurgaon</div>
+</div>
+<div class="testi-card reveal">
+<div class="testi-stars">★★★★★</div>
+<blockquote>"The FPV footage of our office campus was next level. We used it in our investor pitch deck and it made a massive impression. Highly recommended."</blockquote>
+<div class="testi-author">Rahul Mehra</div>
+<div class="testi-role">CEO, TechVista Solutions</div>
+</div>
+<div class="testi-card reveal">
+<div class="testi-stars">★★★★★</div>
+<blockquote>"Professional, punctual, and incredibly creative. The real estate aerials helped us sell 3 luxury villas within a month. The ROI on this was incredible."</blockquote>
+<div class="testi-author">Sunita Kapoor</div>
+<div class="testi-role">Director, Kapoor Realtors</div>
+</div>
+</div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+<div class="booking-wrap">
+<div class="booking-left">
+<div class="section-tag reveal">Book a Flight</div>
+<h2 class="section-title reveal">Ready To<br>Elevate Your<br><span style="color:var(--gold)">Story?</span></h2>
+<p class="section-desc reveal">Fill in the details and our team will get back to you within 24 hours with a custom quote and flight plan.</p>
+<div style="margin-top:30px" class="reveal">
+<p style="font-size:13px;color:var(--gray);line-height:2">
+📍 Gurgaon, Haryana & NCR<br>
+📞 +91 XXXXX XXXXX<br>
+✉️ hello@skyframestudio.in<br>
+📸 <a href="https://www.instagram.com/skyframestudios_gurgaon/" target="_blank" style="color:var(--gold);text-decoration:none">@skyframestudios_gurgaon</a>
+</p>
+</div>
+</div>
+<div class="booking-form reveal">
+<form onsubmit="handleBooking(event)">
+<div class="form-row">
+<div class="form-group"><label>Full Name</label><input type="text" placeholder="Your name" required></div>
+<div class="form-group"><label>Phone</label><input type="tel" placeholder="+91 XXXXXXXXXX" required></div>
+</div>
+<div class="form-row">
+<div class="form-group"><label>Email</label><input type="email" placeholder="your@email.com" required></div>
+<div class="form-group"><label>Preferred Date</label><input type="date" required></div>
+</div>
+<div class="form-row">
+<div class="form-group"><label>Service</label>
+<select required>
+<option value="">Select a service...</option>
+<option>Wedding Film</option>
+<option>Real Estate Aerial</option>
+<option>Event Coverage</option>
+<option>Commercial / Ad Film</option>
+<option>Mapping & Survey</option>
+<option>FPV Immersive</option>
+<option>Custom Project</option>
+</select>
+</div>
+<div class="form-group"><label>Location</label><input type="text" placeholder="Shoot location" required></div>
+</div>
+<div class="form-row">
+<div class="form-group full"><label>Project Details</label><textarea placeholder="Tell us about your vision, any specific shots you need, budget range..."></textarea></div>
+</div>
+<button type="submit" class="btn-primary form-submit">Submit Booking Request</button>
+</form>
+</div>
+</div>
+</section>
+
+<!-- INSTAGRAM CTA -->
+<div class="insta-cta">
+<h3>Follow Our Flights</h3>
+<p>Behind-the-scenes, raw footage, and stunning aerials — updated daily on Instagram.</p>
+<a href="https://www.instagram.com/skyframestudios_gurgaon/" target="_blank" class="insta-btn">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+@skyframestudios_gurgaon
+</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+<div class="footer-grid">
+<div class="footer-brand">
+<h3>SKYFRAME <span>STUDIO</span></h3>
+<p>Professional aerial cinematography services based in Gurgaon. Licensed drone pilots. Cinematic storytelling from the skies.</p>
+</div>
+<div class="footer-col">
+<h4>Services</h4>
+<a href="#services">Wedding Films</a>
+<a href="#services">Real Estate</a>
+<a href="#services">Events</a>
+<a href="#services">Commercial</a>
+<a href="#services">FPV Immersive</a>
+</div>
+<div class="footer-col">
+<h4>Fleet</h4>
+<a href="#fleet">DJI Mavic Mini</a>
+<a href="#fleet">DJI Avata 2</a>
+<a href="#fleet">DJI Air 3</a>
+</div>
+<div class="footer-col">
+<h4>Connect</h4>
+<a href="https://www.instagram.com/skyframestudios_gurgaon/" target="_blank">Instagram</a>
+<a href="#booking">Book a Flight</a>
+<a href="mailto:hello@skyframestudio.in">Email Us</a>
+<a href="#">WhatsApp</a>
+</div>
+</div>
+<div class="footer-bottom">
+&copy; 2026 Skyframe Studio Gurgaon. All Rights Reserved. | Licensed Drone Operations | DGCA Compliant
+</div>
+</footer>
+
+<script>
+// PRELOADER
+window.addEventListener('load',()=>{
+setTimeout(()=>{document.getElementById('preloader').classList.add('hide')},2200);
+// Hero animations
+setTimeout(()=>{
+gsap.to('.hero-tag',{opacity:1,y:0,duration:1,ease:'power3.out'});
+gsap.to('.hero-title',{opacity:1,y:0,duration:1,delay:.2,ease:'power3.out'});
+gsap.to('.hero-sub',{opacity:1,y:0,duration:1,delay:.4,ease:'power3.out'});
+gsap.to('.hero-btns',{opacity:1,y:0,duration:1,delay:.6,ease:'power3.out'});
+},2400);
+});
+
+// NAV SCROLL
+window.addEventListener('scroll',()=>{
+document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>80);
+});
+
+// SCROLL REVEAL
+const observer=new IntersectionObserver((entries)=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){entry.target.classList.add('active');observer.unobserve(entry.target);}
+});
+},{threshold:.15,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-scale').forEach(el=>observer.observe(el));
+
+// COUNTER ANIMATION
+const countObserver=new IntersectionObserver((entries)=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+const el=entry.target;const target=parseInt(el.dataset.count);
+let current=0;const increment=target/60;
+const timer=setInterval(()=>{
+current+=increment;
+if(current>=target){current=target;clearInterval(timer);}
+el.textContent=Math.floor(current)+'+';
+},25);
+countObserver.unobserve(el);
+}
+});
+},{threshold:.5});
+document.querySelectorAll('.stat-num').forEach(el=>countObserver.observe(el));
+
+// SCROLL DRONE ANIMATION
+const scrollDrone=document.getElementById('scrollDrone');
+let droneVisible=false;
+gsap.registerPlugin(ScrollTrigger);
+
+ScrollTrigger.create({
+trigger:'#stats',
+start:'top center',
+end:'99999',
+onEnter:()=>{scrollDrone.style.opacity='1';droneVisible=true;},
+onLeaveBack:()=>{scrollDrone.style.opacity='0';droneVisible=false;}
+});
+
+// Drone follows scroll position — flies across sections
+let scrollY=0;
+window.addEventListener('scroll',()=>{
+scrollY=window.pageYOffset;
+if(!droneVisible)return;
+const progress=scrollY/(document.body.scrollHeight-window.innerHeight);
+const x=Math.sin(progress*Math.PI*4)*150+window.innerWidth/2-60;
+const y=window.innerHeight*0.15+Math.sin(progress*Math.PI*6)*40;
+const rotation=Math.sin(progress*Math.PI*8)*12;
+scrollDrone.style.transform=`translate(${x}px,${y}px) rotate(${rotation}deg)`;
+});
+
+// PARALLAX HERO BG
+window.addEventListener('scroll',()=>{
+const hero=document.querySelector('.hero-bg');
+if(hero)hero.style.transform=`scale(1.1) translateY(${window.pageYOffset*.3}px)`;
+});
+
+// BOOKING FORM
+function handleBooking(e){
+e.preventDefault();
+const btn=e.target.querySelector('button');
+btn.textContent='✓ Request Sent!';
+btn.style.background='#22c55e';
+setTimeout(()=>{btn.textContent='Submit Booking Request';btn.style.background='';e.target.reset();},3000);
+}
+
+// SMOOTH SCROLL FOR NAV LINKS
+document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+anchor.addEventListener('click',function(e){
+e.preventDefault();
+const target=document.querySelector(this.getAttribute('href'));
+if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+});
+});
+
+// THEME TOGGLE
+function toggleTheme(){
+const html=document.documentElement;
+const btn=document.getElementById('themeBtn');
+if(html.getAttribute('data-theme')==='light'){
+html.removeAttribute('data-theme');
+btn.textContent='🌙';
+localStorage.setItem('skyframe-theme','dark');
+}else{
+html.setAttribute('data-theme','light');
+btn.textContent='☀️';
+localStorage.setItem('skyframe-theme','light');
+}
+}
+// Load saved theme
+(function(){
+const saved=localStorage.getItem('skyframe-theme');
+if(saved==='light'){
+document.documentElement.setAttribute('data-theme','light');
+const btn=document.getElementById('themeBtn');
+if(btn)btn.textContent='☀️';
+}
+})();
+</script>
+
+<!-- WHATSAPP FLOAT -->
+<div class="wa-float">
+<a class="wa-btn" href="https://wa.me/91XXXXXXXXXX?text=Hi%20Skyframe%20Studio!%20I%27m%20interested%20in%20booking%20a%20drone%20shoot.%20Can%20you%20share%20details%3F" target="_blank" title="Chat on WhatsApp">
+<svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+<div class="wa-tooltip">💬 Chat with us on WhatsApp</div>
+</div>
+</body>
+</html>
